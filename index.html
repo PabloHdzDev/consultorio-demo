@@ -4,6 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dra. Valeria Mora — Medicina General & Preventiva</title>
+  <meta name="description" content="Así puede verse la página de tu consultorio: servicios, reseñas, horarios y citas que llegan a tu WhatsApp." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_MX" />
+  <meta property="og:site_name" content="Pablo Dev" />
+  <meta property="og:url" content="https://pablohdzdev.github.io/consultorio-demo/" />
+  <meta property="og:title" content="Página web para consultorio médico | Demo de Pablo Dev" />
+  <meta property="og:description" content="Así puede verse la página de tu consultorio: servicios, reseñas, horarios y citas que llegan a tu WhatsApp." />
+  <meta property="og:image" content="https://pablohdzdev.github.io/consultorio-demo/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Portada de la demo de página web para consultorio médico" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -35,6 +47,10 @@
       font-size: 16px;
       line-height: 1.65;
     }
+
+    /* ─── AVISO DE DEMO: quitar al usar esta página con un cliente ─── */
+    .demo-aviso { background: #0B1220; color: #fff; text-align: center; font-size: 0.85rem; line-height: 1.5; padding: 0.35rem 1rem; }
+    .demo-aviso a { display: inline-block; padding: 0.35rem 0.25rem; color: #22D3EE; font-weight: 700; text-underline-offset: 3px; }
 
     /* ─── NAV ─── */
     nav {
@@ -517,6 +533,9 @@
 </head>
 <body>
 
+  <!-- AVISO DE DEMO: quitar al usar esta página con un cliente -->
+  <p class="demo-aviso">Demo de Pablo Dev. <a href="https://wa.me/523328412707?text=Hola%20Pablo%2C%20vi%20la%20demo%20de%20consultorio%20y%20quiero%20una%20p%C3%A1gina%20as%C3%AD%20para%20mi%20negocio." target="_blank" rel="noopener noreferrer">Quiero una página así</a></p>
+
   <!-- NAV -->
   <nav>
     <a href="#" class="logo">
@@ -676,7 +695,7 @@
           </div>
           <div class="credencial">
             <div class="cred-dot"></div>
-            <span>Cédula Profesional: 5782934 · SEP México</span>
+            <span>Cédula Profesional: 0000000 (ejemplo)</span>
           </div>
         </div>
       </div>
@@ -790,11 +809,7 @@
               <option>Certificado médico</option>
             </select>
           </div>
-          <div class="field">
-            <label for="cm">Motivo o síntomas (opcional)</label>
-            <textarea id="cm" placeholder="Cuéntame brevemente el motivo de tu consulta..."></textarea>
-          </div>
-          <button type="submit" class="btn-cita" id="btn-cita">Solicitar cita →</button>
+          <button type="submit" class="btn-cita" id="btn-cita">Solicitar cita por WhatsApp →</button>
         </form>
       </div>
 
@@ -810,7 +825,7 @@
           <div class="info-icon"><i data-lucide="phone"></i></div>
           <div>
             <p class="info-label">Teléfono y WhatsApp</p>
-            <p class="info-value">(33) 3615-2200<br>WhatsApp: (33) 1234-5678</p>
+            <p class="info-value"><a href="https://wa.me/523328412707?text=Hola%20Pablo%2C%20vi%20la%20demo%20de%20consultorio%20y%20quiero%20una%20p%C3%A1gina%20as%C3%AD%20para%20mi%20negocio." target="_blank" rel="noopener noreferrer" style="color:inherit">33 2841 2707</a></p>
           </div>
         </div>
         <div class="info-item">
@@ -846,7 +861,7 @@
   <!-- FOOTER -->
   <footer>
     <div class="footer-logo-text">Dra. Valeria Mora</div>
-    <p class="footer-copy">© 2026 Consultorio Médico · Zapopan, Jalisco · Cédula 5782934</p>
+    <p class="footer-copy">© 2026 Consultorio Médico · Zapopan, Jalisco · Cédula 0000000 (ejemplo)</p>
     <div class="footer-links">
       <a href="#">Aviso de privacidad</a>
       <a href="#">Instagram</a>
@@ -854,6 +869,8 @@
       <a href="#">Doctoralia</a>
     </div>
   </footer>
+
+  <p class="demo-aviso">Demo creada por Pablo Dev. La doctora, las reseñas y los datos son de ejemplo. <a href="https://wa.me/523328412707?text=Hola%20Pablo%2C%20vi%20la%20demo%20de%20consultorio%20y%20quiero%20una%20p%C3%A1gina%20as%C3%AD%20para%20mi%20negocio." target="_blank" rel="noopener noreferrer">WhatsApp 33 2841 2707</a></p>
 
   <script src="https://unpkg.com/lucide@1.52.0/dist/umd/lucide.min.js"></script>
   <script>
@@ -864,19 +881,33 @@
     const hoy = new Date().toISOString().split('T')[0];
     document.getElementById('cf').min = hoy;
 
+    // Abre WhatsApp con la solicitud ya escrita.
+    // Con un cliente real: cambia el número y quita la última línea del mensaje.
+    const WHATSAPP = '523328412707';
+
     function handleCita(e) {
       e.preventDefault();
-      const nombre = document.getElementById('cn').value.trim().split(' ')[0];
+      const valor = id => document.getElementById(id).value.trim();
+      const lineas = [
+        'Hola, quiero agendar una cita.',
+        'Nombre: ' + valor('cn'),
+        'Teléfono: ' + valor('ct'),
+        'Fecha: ' + valor('cf').split('-').reverse().join('/'),
+        'Horario: ' + valor('ch'),
+        'Consulta: ' + valor('cs'),
+        '(Prueba desde la demo de consultorio)'
+      ];
+      const url = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(lineas.join('\n'));
+      if (!window.open(url, '_blank')) window.location.href = url;
+
       const btn = document.getElementById('btn-cita');
-      btn.textContent = '✓ Solicitud enviada, ' + nombre + '. Te confirmamos pronto.';
-      btn.style.background = '#1a6e40';
+      const texto = btn.textContent;
+      btn.textContent = 'Abriendo WhatsApp…';
       btn.disabled = true;
       setTimeout(() => {
-        btn.textContent = 'Solicitar cita →';
-        btn.style.background = '';
+        btn.textContent = texto;
         btn.disabled = false;
-        e.target.reset();
-      }, 5000);
+      }, 4000);
     }
   </script>
 
